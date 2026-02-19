@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart City Kottayam</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f4f6f9;color:#1f2937;line-height:1.6;scroll-behavior:smooth}
+
+header{background:#0f172a;color:#fff;padding:20px 10%;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:22px;font-weight:600}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:#fff}
+
+section{padding:80px 10%}
+.section-title{font-size:28px;font-weight:600;margin-bottom:40px;color:#0f172a}
+
+.hero{background:#e2e8f0;padding:100px 10%;text-align:center}
+.hero h2{font-size:36px;margin-bottom:20px}
+.hero p{max-width:750px;margin:auto;color:#475569}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.stat-card{background:#fff;border-radius:12px;padding:25px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.stat-number{font-size:32px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.stat-card p{color:#64748b;font-size:14px}
+
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.card h3{font-size:16px;margin-bottom:10px;color:#334155}
+.bar{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:10px 0}
+.fill{height:100%;width:0;background:#2563eb;transition:1s}
+.value{font-size:14px;color:#475569}
+ul.value{padding-left:18px;margin-top:8px}
+
+#map{height:500px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+
+footer{background:#0f172a;color:#cbd5e1;padding:40px 10%;text-align:center;margin-top:60px;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Smart City Kottayam</h1>
+<nav>
+<a href="#overview">Overview</a>
+<a href="#statistics">Statistics</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#citymap">Map</a>
+<a href="#waste">Waste</a>
+<a href="#healthcare">Healthcare</a>
+</nav>
+</header>
+
+<section id="overview" class="hero">
+<h2>Building a Smarter Urban Future</h2>
+<p>Smart City Kottayam integrates digital infrastructure, IoT systems, and intelligent healthcare networks to improve sustainability, mobility, and public health.</p>
+</section>
+
+<section id="statistics">
+<h2 class="section-title">City Impact Statistics</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-number">35%</div><p>Reduction in Traffic Congestion</p></div>
+<div class="stat-card"><div class="stat-number">40%</div><p>Increase in Energy Efficiency</p></div>
+<div class="stat-card"><div class="stat-number">30%</div><p>Decrease in Carbon Emissions</p></div>
+<div class="stat-card"><div class="stat-number">50%</div><p>Faster Emergency Response Times</p></div>
+</div>
+</section>
+
+<section id="dashboard">
+<h2 class="section-title">Live Operations Dashboard</h2>
+<div class="dashboard-grid">
+<div class="card"><h3>Energy Usage</h3><div class="bar"><div id="energyBar" class="fill"></div></div><p id="energyVal" class="value">70%</p></div>
+<div class="card"><h3>Traffic Flow</h3><div class="bar"><div id="trafficBar" class="fill"></div></div><p id="trafficVal" class="value">60%</p></div>
+<div class="card"><h3>Air Quality Index</h3><div class="bar"><div id="airBar" class="fill"></div></div><p id="airVal" class="value">80%</p></div>
+<div class="card"><h3>Water Management</h3><div class="bar"><div id="waterBar" class="fill"></div></div><p id="waterVal" class="value">65%</p></div>
+</div>
+</section>
+
+<section id="citymap">
+<h2 class="section-title">Operational Map — Kottayam</h2>
+<div id="map"></div>
+</section>
+
+<section id="waste">
+<h2 class="section-title">Smart Waste Management</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-number">82%</div><p>Collection Efficiency</p></div>
+<div class="stat-card"><div class="stat-number">65%</div><p>Recycling Rate</p></div>
+<div class="stat-card"><div class="stat-number">120+</div><p>Smart Bins Installed</p></div>
+<div class="stat-card"><div class="stat-number">24/7</div><p>Monitoring & Alerts</p></div>
+</div>
+</section>
+
+<section id="healthcare">
+<h2 class="section-title">Smart Healthcare Network</h2>
+
+<div class="stats-grid" style="margin-bottom:40px;">
+<div class="stat-card"><div class="stat-number">12</div><p>Connected Hospitals</p></div>
+<div class="stat-card"><div class="stat-number">350+</div><p>Doctors Registered</p></div>
+<div class="stat-card"><div class="stat-number">24/7</div><p>Emergency Monitoring</p></div>
+<div class="stat-card"><div class="stat-number">92%</div><p>Bed Availability Efficiency</p></div>
+</div>
+
+<div class="dashboard-grid">
+
+<div class="card">
+<h3>District General Hospital</h3>
+<p class="value"><strong>Category:</strong> Government</p>
+<p class="value"><strong>Location:</strong> Central Kottayam</p>
+<ul class="value">
+<li>Dr. Anil Kumar – Cardiologist (<span id="doc1">Available</span>)</li>
+<li>Dr. Meera Nair – General Physician (<span id="doc2">Busy</span>)</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Sunrise Multispeciality Hospital</h3>
+<p class="value"><strong>Category:</strong> Private</p>
+<p class="value"><strong>Location:</strong> Ettumanoor</p>
+<ul class="value">
+<li>Dr. Joseph Varghese – Neurologist (<span id="doc3">Available</span>)</li>
+<li>Dr. Lakshmi Pillai – Pediatrician (<span id="doc4">Available</span>)</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>GreenLife Specialty Clinic</h3>
+<p class="value"><strong>Category:</strong> Specialty</p>
+<p class="value"><strong>Location:</strong> Nagambadam</p>
+<ul class="value">
+<li>Dr. Sneha George – Dermatologist (<span id="doc5">Available</span>)</li>
+<li>Dr. Arun Babu – ENT (<span id="doc6">Busy</span>)</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2040 Smart City Initiative | Kottayam Urban Development Authority
+</footer>
+
+<script>
+function updateDashboard(e,t,a,w){
+energyBar.style.width=e+'%';
+trafficBar.style.width=t+'%';
+airBar.style.width=a+'%';
+waterBar.style.width=w+'%';
+energyVal.innerText=e+'%';
+trafficVal.innerText=t+'%';
+airVal.innerText=a+'%';
+waterVal.innerText=w+'%';
+}
+updateDashboard(70,60,80,65);
+
+const map=L.map('map').setView([9.58692,76.52132],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+
+const trafficLayer=L.layerGroup();
+const energyLayer=L.layerGroup();
+const envLayer=L.layerGroup();
+const healthcareLayer=L.layerGroup();
+
+L.marker([9.5916,76.5222]).bindPopup('Traffic Monitoring Hub').addTo(trafficLayer);
+L.marker([9.5800,76.5150]).bindPopup('Energy Control Center').addTo(energyLayer);
+L.marker([9.6000,76.5300]).bindPopup('Environmental Monitoring Station').addTo(envLayer);
+
+L.marker([9.5880,76.5200]).bindPopup('<b>District General Hospital</b><br>Government Hospital').addTo(healthcareLayer);
+L.marker([9.5700,76.5400]).bindPopup('<b>Sunrise Multispeciality Hospital</b><br>Private Hospital').addTo(healthcareLayer);
+L.marker([9.5950,76.5100]).bindPopup('<b>GreenLife Specialty Clinic</b><br>Specialty Clinic').addTo(healthcareLayer);
+
+trafficLayer.addTo(map);
+energyLayer.addTo(map);
+envLayer.addTo(map);
+healthcareLayer.addTo(map);
+
+L.control.layers(null,{
+"Traffic":trafficLayer,
+"Energy":energyLayer,
+"Environment":envLayer,
+"Healthcare":healthcareLayer
+}).addTo(map);
+
+function randomStatus(){
+const s=["Available","Busy","Off Duty"];
+return s[Math.floor(Math.random()*3)];
+}
+
+setInterval(()=>{
+doc1.innerText=randomStatus();
+doc2.innerText=randomStatus();
+doc3.innerText=randomStatus();
+doc4.innerText=randomStatus();
+doc5.innerText=randomStatus();
+doc6.innerText=randomStatus();
+},8000);
+
+setInterval(()=>{
+updateDashboard(
+Math.floor(Math.random()*30)+60,
+Math.floor(Math.random()*40)+50,
+Math.floor(Math.random()*25)+70,
+Math.floor(Math.random()*30)+55
+);
+},8000);
+</script>
+
+</body>
+</html>
+
+
+
+
