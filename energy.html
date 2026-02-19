@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Energy Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    margin:0;
+    padding:40px;
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+
+.module-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding:25px;
+    border-radius:15px;
+    transition:0.4s ease;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card h3{
+    margin:0;
+    font-size:20px;
+}
+
+.card-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+    margin-top:15px;
+    font-size:14px;
+    line-height:1.6;
+    opacity:0.95;
+}
+
+.card.active .card-content{
+    max-height:220px;
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<h1>⚡ Smart Energy Management</h1>
+
+<div class="module-container">
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">📟</div>
+        <h3>Smart Meter Monitoring</h3>
+        <div class="card-content">
+            Digital smart meters provide real-time monitoring of electricity usage.
+            Data is automatically transmitted to the central system for accurate billing,
+            consumption tracking, and instant usage insights.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">📊</div>
+        <h3>Energy Consumption Dashboard</h3>
+        <div class="card-content">
+            Interactive dashboard displays energy usage statistics, peak demand hours,
+            and consumption trends. Helps residents and authorities optimize
+            energy utilization and reduce wastage.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">☀️</div>
+        <h3>Solar & Renewable Tracking</h3>
+        <div class="card-content">
+            Monitor renewable energy generation from solar panels and wind systems
+            in real-time. Displays production data, efficiency levels,
+            and contribution to the city's total power supply.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🔄</div>
+        <h3>Load Balancing System</h3>
+        <div class="card-content">
+            Automatically distributes electrical load across the grid to prevent
+            overloads and power outages. Ensures stable supply by dynamically
+            adjusting energy distribution based on demand.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🚨</div>
+        <h3>Power Theft Detection</h3>
+        <div class="card-content">
+            Advanced analytics detect unusual consumption patterns that may indicate
+            power theft. Alerts are generated instantly for investigation,
+            improving grid security and revenue protection.
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleCard(card){
+    card.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

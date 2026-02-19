@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Public Safety</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    margin:0;
+    padding:40px;
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+
+.module-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding:25px;
+    border-radius:15px;
+    transition:0.4s ease;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card h3{
+    margin:0;
+    font-size:20px;
+}
+
+.card-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+    margin-top:15px;
+    font-size:14px;
+    line-height:1.6;
+    opacity:0.95;
+}
+
+.card.active .card-content{
+    max-height:240px;
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<h1>🚓 Smart Public Safety System</h1>
+
+<div class="module-container">
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">📍</div>
+        <h3>Police Station Locator</h3>
+        <div class="card-content">
+            GPS-based system that helps citizens quickly locate the nearest
+            police stations. Provides address, contact information,
+            and navigation support for faster assistance.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🚒</div>
+        <h3>Fire Station Locator</h3>
+        <div class="card-content">
+            Real-time mapping of fire stations across the city.
+            Enables faster emergency response by providing route
+            guidance and station contact details.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">📞</div>
+        <h3>Emergency Hotline Integration</h3>
+        <div class="card-content">
+            Integrated emergency contact system connecting citizens
+            directly to police, fire, and medical services.
+            One-tap emergency dialing for immediate assistance.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">📹</div>
+        <h3>CCTV Monitoring</h3>
+        <div class="card-content">
+            Centralized surveillance system with smart cameras
+            installed across key city locations. Real-time monitoring
+            improves crime prevention and public safety management.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">⚠️</div>
+        <h3>Disaster Alert System</h3>
+        <div class="card-content">
+            Early warning system that sends alerts for natural disasters
+            such as floods, earthquakes, and storms. Notifications
+            are delivered via SMS, mobile apps, and public displays.
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleCard(card){
+    card.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

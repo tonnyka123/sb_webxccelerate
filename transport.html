@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Transportation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    margin:0;
+    padding:40px;
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+
+.module-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    padding:25px;
+    border-radius:15px;
+    transition:0.4s ease;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card h3{
+    margin:0;
+    font-size:20px;
+}
+
+.card-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+    margin-top:15px;
+    font-size:14px;
+    line-height:1.6;
+    opacity:0.9;
+}
+
+.card.active .card-content{
+    max-height:200px;
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🚦 Smart Transportation System</h1>
+
+<div class="module-container">
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">📡</div>
+        <h3>Live Traffic Monitoring</h3>
+        <div class="card-content">
+            Real-time traffic data using IoT sensors and cameras to monitor congestion levels,
+            traffic density, and signal performance. Displays traffic heatmaps and alerts
+            for better city flow management.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🚌</div>
+        <h3>GPS Bus Tracking</h3>
+        <div class="card-content">
+            Track buses in real-time using GPS integration. Citizens can view
+            live bus location, estimated arrival time, and route updates
+            through a connected mobile application.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🅿️</div>
+        <h3>Smart Parking Availability</h3>
+        <div class="card-content">
+            Sensors detect available parking spots and update in real-time.
+            Users can locate free parking spaces through the smart city app,
+            reducing traffic congestion and fuel consumption.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🚨</div>
+        <h3>Accident Detection Alerts</h3>
+        <div class="card-content">
+            AI-powered accident detection using CCTV and vehicle sensors.
+            Emergency services are notified instantly and alerts are sent
+            to nearby drivers for safer route adjustments.
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="icon">🧠</div>
+        <h3>AI-Based Route Optimization</h3>
+        <div class="card-content">
+            Uses machine learning algorithms to analyze traffic patterns,
+            weather conditions, and road conditions to suggest the fastest
+            and safest route in real-time.
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleCard(card){
+    card.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
